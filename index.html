@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wijdan Taufiqurrahman Renaldi - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#0F0F11',        
+                        charcoalCard: '#16161A',    
+                        charcoalLight: '#222227',   
+                        energy1: '#C96442', // Muted Rust/Terracotta
+                        energy2: '#D9833B', // Soft Warm Orange (Burnt Orange)
+                        energy3: '#E6BC5C', // Elegant Soft Gold
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    animation: {
+                        'gradient-x': 'gradient-x 3s ease infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'pulse-glow': 'pulse-glow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        'gradient-x': {
+                            '0%, 100%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'left center'
+                            },
+                            '50%': {
+                                'background-size': '200% 200%',
+                                'background-position': 'right center'
+                            },
+                        },
+                        'float': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 0.3, transform: 'scale(1)' },
+                            '50%': { opacity: 0.6, transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .energetic-gradient-text {
+            background: linear-gradient(135deg, #D9833B 0%, #E6BC5C 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .energetic-border-glow:hover {
+            border-color: #D9833B;
+            box-shadow: 0 0 25px rgba(217, 131, 59, 0.15);
+            transform: translateY(-5px);
+        }
+        .energetic-bg {
+            background: linear-gradient(135deg, rgba(217, 131, 59, 0.1) 0%, rgba(230, 188, 92, 0.1) 100%);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0F0F11; }
+        ::-webkit-scrollbar-thumb { background: #D9833B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E6BC5C; }
+        
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-charcoal text-gray-300 font-sans antialiased overflow-x-hidden">
+
+    <nav class="fixed w-full z-50 bg-charcoal/80 backdrop-blur-md border-b border-white/5 transition-all">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center relative">
+            <a href="#" class="text-3xl font-serif font-bold energetic-gradient-text tracking-wider animate-gradient-x">WTR.</a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-widest font-semibold">
+                <a href="#experience" class="hover:text-energy3 transition-colors text-gray-300 hover:scale-105 transform">Experience</a>
+                <a href="#organization" class="hover:text-energy3 transition-colors text-gray-300 hover:scale-105 transform">Organization</a>
+                <a href="#skills" class="hover:text-energy3 transition-colors text-gray-300 hover:scale-105 transform">Skills</a>
+                <a href="#certificates" class="hover:text-energy3 transition-colors text-gray-300 hover:scale-105 transform">Certificates</a>
+                <a href="#contact" class="bg-gradient-to-r from-energy2 to-energy3 text-charcoal px-6 py-2.5 rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(230,188,92,0.4)] transition-all animate-gradient-x hover:scale-105 ml-4">Hire Me <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-energy2 hover:text-energy3 focus:outline-none transition-colors">
+                <i class="fa-solid fa-bars text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-charcoal/95 backdrop-blur-md border-b border-white/5 py-6 px-6 flex flex-col space-y-4 shadow-xl">
+            <a href="#experience" class="mobile-link text-sm uppercase tracking-widest font-semibold text-gray-300 hover:text-energy3 transition-colors">Experience</a>
+            <a href="#organization" class="mobile-link text-sm uppercase tracking-widest font-semibold text-gray-300 hover:text-energy3 transition-colors">Organization</a>
+            <a href="#skills" class="mobile-link text-sm uppercase tracking-widest font-semibold text-gray-300 hover:text-energy3 transition-colors">Skills</a>
+            <a href="#certificates" class="mobile-link text-sm uppercase tracking-widest font-semibold text-gray-300 hover:text-energy3 transition-colors">Certificates</a>
+            <a href="#contact" class="mobile-link mt-4 inline-block text-center bg-gradient-to-r from-energy2 to-energy3 text-charcoal px-6 py-3 rounded-full font-bold text-sm hover:shadow-[0_0_20px_rgba(230,188,92,0.4)] transition-all animate-gradient-x">Hire Me <i class="fa-solid fa-arrow-right ml-1"></i></a>
+        </div>
+    </nav>
+
+    <section class="pt-32 pb-20 px-6 min-h-[90vh] flex items-center justify-center relative overflow-hidden text-center">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-energy1/10 rounded-full blur-[100px] animate-pulse-glow pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[30rem] h-[30rem] bg-energy3/10 rounded-full blur-[120px] animate-pulse-glow pointer-events-none" style="animation-delay: 2s;"></div>
+        
+        <div class="max-w-4xl mx-auto w-full z-10 flex flex-col items-center animate-float reveal active">
+            <div class="inline-block px-4 py-1.5 rounded-full border border-energy2/30 bg-energy2/10 text-energy3 font-bold uppercase tracking-widest text-xs mb-6 backdrop-blur-sm">
+                <i class="fa-solid fa-bolt mr-2"></i> Ready to Make an Impact
+            </div>
+            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-serif font-bold text-white leading-tight mb-6">
+                Hi, I am <br>
+                <span class="energetic-gradient-text animate-gradient-x inline-block mt-2">Wijdan Taufiqurrahman R.</span>
+            </h1>
+            <p class="text-gray-300 text-lg md:text-xl max-w-2xl leading-relaxed mb-10 font-light">
+                A fresh graduate of Universitas Padjadjaran, majoring in <strong class="text-white">Islamic Economics</strong>. Passionate about business management, addressing complex challenges, and creating <strong class="text-energy3">innovative solutions</strong> for dynamic environments.
+            </p>
+            <div class="flex gap-4">
+                <a href="#experience" class="bg-gradient-to-r from-energy2 to-energy3 text-charcoal px-8 py-4 rounded-full font-bold hover:shadow-[0_0_25px_rgba(217,131,59,0.4)] transition-all animate-gradient-x hover:-translate-y-1">
+                    Explore My Journey
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="py-24 px-6 relative z-10">
+        <div class="max-w-5xl mx-auto space-y-12">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-xs uppercase tracking-widest font-bold text-energy2 mb-2"><i class="fa-solid fa-briefcase mr-2"></i> 01 / Career</h2>
+                <h3 class="text-4xl font-serif font-bold text-white">Work Experiences</h3>
+            </div>
+
+            <div class="grid grid-cols-1 gap-8">
+                <div class="bg-charcoalCard rounded-2xl border border-white/5 p-8 md:p-10 flex flex-col md:flex-row gap-6 items-start energetic-border-glow transition-all duration-300 group reveal">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-energy2 to-energy3 flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-building-columns text-charcoal text-2xl"></i>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="text-2xl font-bold text-white group-hover:text-energy3 transition-colors">Bank Syariah Indonesia (BSI)</h4>
+                            <p class="text-energy2 font-medium tracking-wide mt-1">Internship • Feb 2025 - Jun 2025</p>
+                        </div>
+                        <ul class="list-disc list-outside ml-5 text-gray-400 space-y-2 marker:text-energy3">
+                            <li>Involved in daily administrative tasks, including transaction recording and document completeness checks.</li>
+                            <li>Perform document checks and storage according to operational standards and internal regulations.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="bg-charcoalCard rounded-2xl border border-white/5 p-8 md:p-10 flex flex-col md:flex-row gap-6 items-start energetic-border-glow transition-all duration-300 group reveal">
+                    <div class="w-16 h-16 rounded-full bg-gradient-to-br from-energy2 to-energy3 flex items-center justify-center shrink-0 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        <i class="fa-solid fa-person-biking text-charcoal text-2xl"></i>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="text-2xl font-bold text-white group-hover:text-energy3 transition-colors">National Downhill Race Championship</h4>
+                            <p class="text-energy2 font-medium tracking-wide mt-1">Downhill Athlete Representative (West Java)</p>
+                        </div>
+                        <ul class="list-disc list-outside ml-5 text-gray-400 space-y-2 marker:text-energy3">
+                            <li>Competed as the official athlete representative for West Java in the prestigious National Downhill Race Championship.</li>
+                            <li>Demonstrated high-level physical endurance, quick analytical decision-making on extreme terrains, and competitive problem-solving skills under pressure.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="organization" class="py-24 px-6 bg-charcoalCard border-y border-white/5">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-xs uppercase tracking-widest font-bold text-energy2 mb-2"><i class="fa-solid fa-users mr-2"></i> 02 / Leadership</h2>
+                <h3 class="text-4xl font-serif font-bold text-white">Organizational Experiences</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-charcoal rounded-2xl border border-white/5 p-8 flex flex-col energetic-border-glow transition-all duration-300 relative overflow-hidden group reveal">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-energy2/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-150 duration-500"></div>
+                    <i class="fa-solid fa-handshake text-4xl text-energy3 mb-6 animate-float"></i>
+                    <h4 class="text-xl font-bold text-white mb-2 relative z-10">HIMA Ekonomi Islam FEB Unpad</h4>
+                    <p class="text-energy2 text-xs font-bold mb-4 uppercase tracking-wider relative z-10">External Relations Internship Staff</p>
+                    <p class="text-gray-400 text-sm leading-relaxed relative z-10">Act as a liaison between the Islamic Economics Student Association and external parties.</p>
+                </div>
+
+                <div class="bg-charcoal rounded-2xl border border-white/5 p-8 flex flex-col energetic-border-glow transition-all duration-300 relative overflow-hidden group reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-energy2/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-150 duration-500"></div>
+                    <i class="fa-solid fa-graduation-cap text-4xl text-energy3 mb-6 animate-float" style="animation-delay: 0.5s;"></i>
+                    <h4 class="text-xl font-bold text-white mb-2 relative z-10">HIMA Ekonomi Islam FEB Unpad</h4>
+                    <p class="text-energy2 text-xs font-bold mb-4 uppercase tracking-wider relative z-10">Academic & Career Development Staff</p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm space-y-1.5 marker:text-energy3 relative z-10">
+                        <li>Facilitate and support students in academic competitions.</li>
+                        <li>Provide informative services for career opportunities.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-charcoal rounded-2xl border border-white/5 p-8 flex flex-col energetic-border-glow transition-all duration-300 relative overflow-hidden group reveal" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-energy2/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-150 duration-500"></div>
+                    <i class="fa-solid fa-crown text-4xl text-energy3 mb-6 animate-float" style="animation-delay: 1s;"></i>
+                    <h4 class="text-xl font-bold text-white mb-2 relative z-10">HIMA Ekonomi Islam FEB Unpad</h4>
+                    <p class="text-energy2 text-xs font-bold mb-4 uppercase tracking-wider relative z-10">Head of Academic & Career Development</p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm space-y-1.5 marker:text-energy3 relative z-10">
+                        <li>Led and managed the department team.</li>
+                        <li>Designed strategic programs for academic growth.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-charcoal rounded-2xl border border-white/5 p-8 flex flex-col energetic-border-glow transition-all duration-300 relative overflow-hidden group reveal">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-energy2/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-150 duration-500"></div>
+                    <i class="fa-solid fa-microphone-lines text-4xl text-energy3 mb-6 animate-float"></i>
+                    <h4 class="text-xl font-bold text-white mb-2 relative z-10">Academic Career Exhibition (ACE II)</h4>
+                    <p class="text-energy2 text-xs font-bold mb-4 uppercase tracking-wider relative z-10">Project Officer</p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm space-y-1.5 marker:text-energy3 relative z-10">
+                        <li>Coordinated end-to-end execution of the seminar.</li>
+                        <li>Oversaw cross-functional teams to ensure seamless event delivery.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-charcoal rounded-2xl border border-white/5 p-8 flex flex-col energetic-border-glow transition-all duration-300 relative overflow-hidden group reveal" style="transition-delay: 100ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-energy2/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-150 duration-500"></div>
+                    <i class="fa-solid fa-bullhorn text-4xl text-energy3 mb-6 animate-float" style="animation-delay: 0.5s;"></i>
+                    <h4 class="text-xl font-bold text-white mb-2 relative z-10">OASIES 2023</h4>
+                    <p class="text-energy2 text-xs font-bold mb-4 uppercase tracking-wider relative z-10">Public Relations Staff</p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm space-y-1.5 marker:text-energy3 relative z-10">
+                        <li>Acted as a liaison for guest speakers.</li>
+                        <li>Supported campus orientation for new students.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-charcoal rounded-2xl border border-white/5 p-8 flex flex-col energetic-border-glow transition-all duration-300 relative overflow-hidden group reveal" style="transition-delay: 200ms;">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-energy2/10 rounded-bl-full -mr-10 -mt-10 transition-transform group-hover:scale-150 duration-500"></div>
+                    <i class="fa-solid fa-bicycle text-4xl text-energy3 mb-6 animate-float" style="animation-delay: 1s;"></i>
+                    <h4 class="text-xl font-bold text-white mb-2 relative z-10">Pedal 8 Extracurricular</h4>
+                    <p class="text-energy2 text-xs font-bold mb-4 uppercase tracking-wider relative z-10">Head of Pedal 8</p>
+                    <ul class="list-disc list-inside text-gray-400 text-sm space-y-1.5 marker:text-energy3 relative z-10">
+                        <li>Coordinate various cycling activities at SMAN 8 Bandung.</li>
+                        <li>Lead programs to promote a healthy lifestyle.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-24 px-6 relative">
+        <div class="max-w-7xl mx-auto space-y-12">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-xs uppercase tracking-widest font-bold text-energy2 mb-2"><i class="fa-solid fa-fire mr-2"></i> 03 / Capabilities</h2>
+                <h3 class="text-4xl font-serif font-bold text-white">Tools & Soft Skills</h3>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="bg-charcoalCard p-8 rounded-2xl border border-white/5 space-y-6 shadow-xl energetic-border-glow reveal">
+                    <h4 class="text-lg font-bold uppercase tracking-wider text-white border-b border-white/10 pb-4">Soft Skills</h4>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 bg-charcoal px-5 py-4 rounded-xl text-sm font-semibold text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all"><i class="fa-regular fa-clock text-energy2 text-lg"></i> Time Management</div>
+                        <div class="flex items-center gap-4 bg-charcoal px-5 py-4 rounded-xl text-sm font-semibold text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all"><i class="fa-solid fa-lightbulb text-energy2 text-lg"></i> Problem Solving</div>
+                        <div class="flex items-center gap-4 bg-charcoal px-5 py-4 rounded-xl text-sm font-semibold text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all"><i class="fa-solid fa-arrow-trend-up text-energy2 text-lg"></i> Growth Strategist</div>
+                        <div class="flex items-center gap-4 bg-charcoal px-5 py-4 rounded-xl text-sm font-semibold text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all"><i class="fa-solid fa-users text-energy2 text-lg"></i> Teamwork</div>
+                        <div class="flex items-center gap-4 bg-charcoal px-5 py-4 rounded-xl text-sm font-semibold text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all"><i class="fa-solid fa-magnifying-glass-chart text-energy2 text-lg"></i> Analytical Thinking</div>
+                    </div>
+                </div>
+
+                <div class="bg-charcoalCard p-8 rounded-2xl border border-white/5 space-y-6 lg:col-span-2 shadow-xl energetic-border-glow reveal" style="transition-delay: 200ms;">
+                    <h4 class="text-lg font-bold uppercase tracking-wider text-white border-b border-white/10 pb-4">Tech Stack & Platforms</h4>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                        <div class="flex items-center gap-3 bg-charcoal p-4 rounded-xl text-sm font-medium text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all cursor-pointer"><i class="fa-brands fa-linkedin text-blue-500 text-xl"></i> LinkedIn</div>
+                        <div class="flex items-center gap-3 bg-charcoal p-4 rounded-xl text-sm font-medium text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all cursor-pointer"><i class="fa-brands fa-google-drive text-green-500 text-xl"></i> Google Drive</div>
+                        <div class="flex items-center gap-3 bg-charcoal p-4 rounded-xl text-sm font-medium text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all cursor-pointer"><i class="fa-solid fa-file-word text-blue-700 text-xl"></i> Word</div>
+                        <div class="flex items-center gap-3 bg-charcoal p-4 rounded-xl text-sm font-medium text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all cursor-pointer"><i class="fa-solid fa-file-powerpoint text-orange-600 text-xl"></i> PowerPoint</div>
+                        <div class="flex items-center gap-3 bg-charcoal p-4 rounded-xl text-sm font-medium text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all cursor-pointer"><i class="fa-solid fa-file-excel text-green-700 text-xl"></i> Excel</div>
+                        <div class="flex items-center gap-3 bg-charcoal p-4 rounded-xl text-sm font-medium text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all cursor-pointer"><i class="fa-solid fa-file-lines text-blue-400 text-xl"></i> Google Docs</div>
+                        <div class="flex items-center gap-3 bg-charcoal p-4 rounded-xl text-sm font-medium text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all cursor-pointer"><i class="fa-solid fa-database text-gray-400 text-xl"></i> SQL</div>
+                        <div class="flex items-center gap-3 bg-charcoal p-4 rounded-xl text-sm font-medium text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all cursor-pointer"><i class="fa-solid fa-robot text-teal-500 text-xl"></i> ChatGPT</div>
+                        <div class="flex items-center gap-3 bg-charcoal p-4 rounded-xl text-sm font-medium text-gray-200 border border-white/5 hover:border-energy3 hover:-translate-y-1 transition-all cursor-pointer"><i class="fa-solid fa-chart-bar text-blue-400 text-xl"></i> Stata / SmartPLS</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates" class="py-24 px-6 bg-charcoalCard border-t border-white/5 relative overflow-hidden">
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[40rem] h-[20rem] bg-energy2/10 blur-[100px] rounded-t-full pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto space-y-12 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-xs uppercase tracking-widest font-bold text-energy2 mb-2"><i class="fa-solid fa-certificate mr-2"></i> 04 / Credentials</h2>
+                <h3 class="text-4xl font-serif font-bold text-white">Professional Certifications</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-charcoal p-10 rounded-3xl border border-white/5 flex flex-col items-center text-center energetic-border-glow group relative reveal">
+                    <div class="w-20 h-20 bg-energy2/10 rounded-full flex items-center justify-center mb-6 text-energy2 group-hover:text-energy3 group-hover:scale-110 transition-all duration-300">
+                        <i class="fa-solid fa-medal text-4xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-2">Mini Course Data Analytics</h4>
+                    <p class="inline-block mt-4 px-4 py-1.5 bg-white/5 rounded-full text-energy3 text-xs font-bold uppercase tracking-widest">by RevoU</p>
+                </div>
+
+                <div class="bg-charcoal p-10 rounded-3xl border border-white/5 flex flex-col items-center text-center energetic-border-glow group relative reveal" style="transition-delay: 150ms;">
+                    <div class="w-20 h-20 bg-energy2/10 rounded-full flex items-center justify-center mb-6 text-energy2 group-hover:text-energy3 group-hover:scale-110 transition-all duration-300">
+                        <i class="fa-solid fa-laptop-code text-4xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Bootcamp Data Analyst with AI</h4>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">Excel, SQL, Python, Google Looker Studio</p>
+                    <p class="inline-block px-4 py-1.5 bg-white/5 rounded-full text-energy3 text-xs font-bold uppercase tracking-widest">by Karirnex</p>
+                </div>
+
+                <div class="bg-charcoal p-10 rounded-3xl border border-white/5 flex flex-col items-center text-center energetic-border-glow group relative reveal" style="transition-delay: 300ms;">
+                    <div class="w-20 h-20 bg-energy2/10 rounded-full flex items-center justify-center mb-6 text-energy2 group-hover:text-energy3 group-hover:scale-110 transition-all duration-300">
+                        <i class="fa-solid fa-language text-4xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">TOEFL ETP Assessment</h4>
+                    <p class="text-gray-400 text-sm mb-4">Score Obtained: <strong class="text-white text-lg">593</strong></p>
+                    <p class="inline-block px-4 py-1.5 bg-white/5 rounded-full text-energy3 text-xs font-bold uppercase tracking-widest">by Daily Bahasa Inggris</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-charcoal border-t border-white/5 py-16 px-6 text-center relative overflow-hidden">
+        <div class="max-w-3xl mx-auto relative z-10 reveal">
+            <h2 class="text-4xl md:text-5xl font-serif font-bold text-white mb-6">Ready to <span class="energetic-gradient-text animate-gradient-x">Collaborate?</span></h2>
+            <p class="text-gray-400 mb-10">Let's connect and build something impactful together.</p>
+            <div class="flex justify-center gap-6 mb-12">
+                <a href="mailto:wijdan.taufiqurrahman@gmail.com" class="w-14 h-14 rounded-full bg-charcoalCard border border-white/10 flex items-center justify-center text-energy2 hover:bg-energy2 hover:text-white transition-all hover:scale-110 shadow-lg"><i class="fa-solid fa-envelope text-xl"></i></a>
+                <a href="https://www.linkedin.com/in/wijdan-taufiq-682277251" target="_blank" class="w-14 h-14 rounded-full bg-charcoalCard border border-white/10 flex items-center justify-center text-energy2 hover:bg-energy2 hover:text-white transition-all hover:scale-110 shadow-lg"><i class="fa-brands fa-linkedin text-xl"></i></a>
+            </div>
+            <p class="text-xs text-gray-600 tracking-wider font-medium">&copy; 2026 Wijdan Taufiqurrahman Renaldi. Constructed with Passion.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Mobile Menu Toggle Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Logic for smooth appearing elements
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+    </script>
+</body>
+</html>
